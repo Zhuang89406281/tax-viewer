@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="rySY0DkcjFqe0LTPMcNGKp">
+<head data-page-node-id="dBWlwVhSDUyTUOgrC6o9fk">
+<meta charset="UTF-8" data-page-node-id="M3hnTHf34XhD0gLv3OmYBI">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="UG82PsBRhbbsHLnd1Qo94W">
+<title>工资社保看板</title>
+<style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root{--bg:#0f172a;--sf:#1e293b;--sf2:#334155;--bd:#475569;--tx:#f1f5f9;--tx2:#94a3b8;--p:#3b82f6;--hi:#ef4444;--hi-bg:#3b1111;--md:#f59e0b;--md-bg:#3b2f11;--lo:#3b82f6;--lo-bg:#1e3a5f;--ok:#22c55e;--ok-bg:#0f3320}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+.app{max-width:1400px;margin:0 auto;padding:16px}
+.hdr{text-align:center;padding:16px 0 8px}
+.hdr h1{font-size:22px;font-weight:700}
+.hdr .sub{color:var(--tx2);font-size:13px;margin-top:2px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.scard{padding:12px;border-radius:8px;text-align:center;border:1px solid var(--bd);background:var(--sf);cursor:pointer;transition:all .2s}
+.scard:hover{transform:translateY(-2px)}.scard.act{box-shadow:0 0 12px rgba(59,130,246,.4)}
+.scard .val{font-size:28px;font-weight:700}
+.scard .lbl{font-size:11px;color:var(--tx2)}
+.scard.hi .val{color:var(--hi)}.scard.md .val{color:var(--md)}.scard.lo .val{color:var(--lo)}.scard.ok .val{color:var(--ok)}
+.fbar{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap;align-items:center}
+.fbar label{font-size:12px;color:var(--tx2);margin-right:4px}
+.fsel{padding:6px 10px;border-radius:6px;background:var(--sf);border:1px solid var(--bd);color:var(--tx);font-size:12px}
+.fbtn{padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500;background:var(--sf);border:1px solid var(--bd);color:var(--tx2);transition:all .2s}
+.fbtn:hover{background:var(--sf2)}.fbtn.act{background:var(--p);color:#fff;border-color:var(--p)}
+.rtable{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.rtable th{background:var(--sf2);color:var(--tx2);font-weight:600;text-align:center;padding:8px;border:1px solid var(--bd);position:sticky;top:0;z-index:1}
+.rtable td{padding:6px 8px;border:1px solid var(--bd);vertical-align:top}
+.rtable tr:hover td{background:var(--sf)}
+.rtable .num{text-align:right;font-variant-numeric:tabular-nums}
+.rtable .neg{color:var(--hi)}
+.rtable .ctr{text-align:center}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.badge.hi{background:var(--hi);color:#fff}.badge.md{background:var(--md);color:#000}.badge.lo{background:var(--lo);color:#fff}
+.stbadge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;transition:all .15s}
+.stbadge:hover{opacity:.8}
+.stbadge.open{background:#7c2d12;color:#fed7aa}.stbadge.resolved{background:var(--ok-bg);color:var(--ok)}.stbadge.ignored{background:var(--sf2);color:var(--tx2)}
+.sec{margin:16px 0}.sec-t{font-size:16px;font-weight:600;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--bd)}
+.dpanel{background:var(--sf);border:1px solid var(--bd);border-radius:8px;margin:8px 0;overflow:hidden}
+.dhdr{padding:10px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.dhdr:hover{background:var(--sf2)}.dhdr h3{font-size:14px}
+.dbody{padding:0 14px 12px;display:none}
+.dpanel.open .dbody{display:block}
+.ap-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}
+.ap-tbl th{background:var(--sf2);color:var(--tx2);padding:4px 6px;border:1px solid var(--bd);text-align:center;font-size:11px}
+.ap-tbl td{padding:3px 6px;border:1px solid var(--bd);text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.ap-tbl .lbl{text-align:left}
+.ap-tbl .warn{background:var(--hi-bg);color:var(--hi)}
+.ap-tbl .good{background:var(--ok-bg);color:var(--ok)}
+.cmp-row{display:flex;align-items:center;gap:4px;margin:2px 0;font-size:11px}
+.cmp-bar{height:14px;border-radius:3px;min-width:2px}
+.cmp-bar.acc{background:var(--md)}.cmp-bar.pay{background:var(--ok)}
+.cmp-lbl{width:50px;text-align:right;color:var(--tx2);font-size:10px}
+.cmp-val{width:80px;font-variant-numeric:tabular-nums}
+.entries{max-height:300px;overflow-y:auto;font-size:11px;margin:4px 0}
+.entries table{width:100%;border-collapse:collapse}
+.entries th{background:var(--sf2);color:var(--tx2);padding:3px 5px;border:1px solid var(--bd);text-align:center;position:sticky;top:0;font-size:10px}
+.entries td{padding:2px 5px;border:1px solid var(--bd);font-size:11px}
+.entries .num{text-align:right;font-variant-numeric:tabular-nums}
+.entries .acc{color:var(--md)}.entries .pay{color:var(--ok)}.entries .off{color:var(--tx2)}
+.ebar{display:flex;gap:8px;justify-content:flex-end;margin:8px 0}
+.ebar button{padding:6px 14px;border-radius:6px;background:var(--p);color:#fff;border:none;cursor:pointer;font-size:12px}
+.ebar button:hover{opacity:.9}
+@media(max-width:768px){.summary-grid{grid-template-columns:repeat(2,1fr)}.rtable{font-size:11px}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body data-page-node-id="ADa2b8JGHi9P2y6lMGGNih">
+<div class="app" id="app" data-page-node-id="D5lIWIJULVAkoEv3Hb4uLz"></div>
+
+
+<script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'use strict';
+var __DATA__ = [];
+
+// ===== i18n 层: 中英双语 =====
+var LANG = (function(){try{return localStorage.getItem('payrollLang')||'zh'}catch(e){return 'zh'}})();
+function setLang(v){LANG=v;try{localStorage.setItem('payrollLang',v)}catch(e){};render()}
+function L(zh,en){return LANG==='en'?(en||zh):zh}
+// 薪酬项目名中英映射 (数据侧中文, 前端按语言显示)
+var ITEM_EN={'工资':'Salary','奖金':'Bonus','津贴':'Allowance','福利费':'Welfare',
+ '养老保险':'Pension','医疗保险':'Medical Ins.','失业保险':'Unemployment Ins.','工伤保险':'Work Injury Ins.',
+ '生育保险':'Maternity Ins.','住房公积金':'Housing Fund','商业保险':'Commercial Ins.',
+ '工会经费':'Union Fee','职工教育经费':'Staff Education','辞退福利':'Severance','劳务费':'Labor Service',
+ '其他':'Other','应付职工薪酬':'Payroll & Benefits'};
+function itemName(zh){return LANG==='en'?(ITEM_EN[zh]||zh):zh}
+
+var DATA,RISK_STATUS={},ENTITY_FILTER=null,RISK_FILTER=null;
+var ENTRIES_DATA,NOTES={};
+;
+/* === 离线内嵌数据（2026-11-04 快照） === */
+(function(){
+ var __SHARED__ = {};
+ try{localStorage.removeItem('_cachedData');}catch(e){}
+ // 暴露内嵌快照作为「随文件携带的记录基线」，供 init() 合并
+ window.__EMBEDDED_SHARED__ = __SHARED__;
+ // 用户记录只在首次（本机尚无记录时）播种；之后绝不覆盖。
+ // 修复原 BUG：旧版每次加载都用内嵌快照无条件覆盖，导致勾选/备注一刷新就丢。
+ try{if(localStorage.getItem('payrollNotes')==null)localStorage.setItem('payrollNotes', JSON.stringify(__SHARED__.notes||{}));}catch(e){}
+ try{if(localStorage.getItem('payrollRiskStatus5')==null)localStorage.setItem('payrollRiskStatus5', JSON.stringify(__SHARED__.riskStatus||{}));}catch(e){}
+ try{if(localStorage.getItem('payrollRules')==null)localStorage.setItem('payrollRules', JSON.stringify(__SHARED__.payrollRules||{}));}catch(e){}
+})();
+
+
+
+
+
+// ===== 云端密文模块 (账龄同款 WebCrypto AES-256-GCM) =====
+var PBKDF2_ITER=200000;
+function _b64u(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+function _deriveKey(pw,salt,iter){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),{name:'PBKDF2'},false,['deriveKey'])
+    .then(function(base){return crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:_b64u(salt),iterations:iter||PBKDF2_ITER,hash:'SHA-256'},
+      base,{name:'AES-GCM',length:256},false,['decrypt'])});
+}
+function decryptEnvelope(env,pw){
+  var iv=_b64u(env.iv),ct=_b64u(env.ct);
+  return _deriveKey(pw,env.salt,env.iter).then(function(k){
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct);
+  });
+}
+
+// === GitHub API Layer (cloud sync + localStorage cache) ===
+var GH_REPO = 'Zhuang89406281/payroll-viewer';  // public repo for Pages
+var GH_DATA_REPO = 'Zhuang89406281/aging-viewer-data';  // private repo for data
+var GH_TOKEN = (function(){
+  // Token from URL hash: #token=ghp_xxx  or from localStorage
+  var m = location.hash.match(/token=([a-zA-Z0-9_]+)/);
+  if(m){ localStorage.setItem('gh_token', m[1]); history.replaceState(null,'',location.pathname+location.search); return m[1]; }
+  return localStorage.getItem('gh_token') || '';
+})();
+var GH_FILE = 'payroll/shared_notes.json';  // 云端记录路径(私有仓, 明文b64)
+var GH_SHA = '';  // current file SHA for updates
+var _ghAvailable = false;
+
+// Base64 -> UTF-8 string (atob alone yields latin-1 bytes and mangles CJK text)
+function b64ToUtf8(b64){
+  var bin=atob(b64);var arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(arr);
+}
+
+function apiLoad() {
+  fetch('https://api.github.com/repos/' + GH_DATA_REPO + '/contents/' + GH_FILE, {
+    headers: {'Authorization': 'token ' + GH_TOKEN, 'User-Agent': 'hermes'}
+  }).then(function(r) {
+    if (!r.ok) { _ghAvailable = false; return null; }
+    return r.json();
+  }).then(function(finfo) {
+    if (!finfo || !finfo.content) return;
+    _ghAvailable = true;
+    GH_SHA = finfo.sha;
+    var d = JSON.parse(b64ToUtf8(finfo.content));
+    // 本机用户记录优先，云端仅补本机缺失的 key（防止旧云端数据冲掉新勾选）
+    var k,changed=false;
+    if (d.notes) { for(k in d.notes){if(d.notes.hasOwnProperty(k)&&NOTES[k]===undefined){NOTES[k]=d.notes[k];changed=true;}} }
+    if (d.riskStatus) { for(k in d.riskStatus){if(d.riskStatus.hasOwnProperty(k)&&RISK_STATUS[k]===undefined){RISK_STATUS[k]=d.riskStatus[k];changed=true;}} }
+    if (d.payrollRules) { for(k in d.payrollRules){if(d.payrollRules.hasOwnProperty(k)&&TAX_RULES[k]===undefined){TAX_RULES[k]=d.payrollRules[k];changed=true;}} }
+    if(changed)persistRecords();
+    render();
+  }).catch(function() { _ghAvailable = false; });
+}
+
+function apiSave(changes) {
+  if (!_ghAvailable && !GH_SHA) return;
+  // Read current cloud data, merge changes, then write back
+  var url = 'https://api.github.com/repos/' + GH_DATA_REPO + '/contents/' + GH_FILE;
+    fetch(url, {
+    headers: {'Authorization': 'token ' + GH_TOKEN, 'User-Agent': 'hermes'}
+  }).then(function(r) { return r.json(); }).then(function(finfo) {
+    if(!finfo||!finfo.content)return;
+    GH_SHA = finfo.sha;
+    var cloudData = JSON.parse(b64ToUtf8(finfo.content));
+    // Merge incoming changes
+    for (var key in changes) {
+      if (changes.hasOwnProperty(key) && typeof changes[key] === 'object') {
+        if (!cloudData[key]) cloudData[key] = {};
+        for (var k in changes[key]) {
+          if (changes[key].hasOwnProperty(k)) {
+            if (changes[key][k] === null) { delete cloudData[key][k]; }
+            else { cloudData[key][k] = changes[key][k]; }
+          }
+        }
+      }
+    }
+    cloudData.lastModified = new Date().toISOString();
+    // Write back
+    var payload = {
+      message: 'update shared data',
+      content: btoa(unescape(encodeURIComponent(JSON.stringify(cloudData)))),
+      sha: GH_SHA
+    };
+    return fetch(url, {
+      method: 'PUT',
+      headers: {'Authorization': 'token ' + GH_TOKEN, 'Content-Type': 'application/json', 'User-Agent': 'hermes'},
+      body: JSON.stringify(payload)
+    });
+  }).then(function(r) {
+    if (!r) return;
+    return r.json();
+  }).then(function(result) {
+    if (result && result.content) {
+      GH_SHA = result.content.sha;
+    }
+  }).catch(function(err) { console.error('apiSave error', err); });
+}
+
+// Auto-sync every 30 seconds
+setInterval(function() { if (_ghAvailable) apiLoad(); }, 30000);
+
+// Force-save all user data before page unload (hard rule: no data loss)
+window.addEventListener('beforeunload',function(){ persistRecords(); });
+
+
+// === Password Gate ===
+var _pw='dexintec@123';  /* 构建时替换; 离线模式(file://)不触发门禁 */  /* 脱敏模板：占位口令。部署时替换为本机 ~/.taxviewer/config.json 的 viewerPassword，切勿把真实口令提交进模板 */
+var PW_AUTHED=sessionStorage.getItem('pw_ok')==='1';
+function showPwGate(){
+  document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0d1117"><div style="background:#161b22;border:1px solid #30363d;border-radius:12px;padding:40px;text-align:center;max-width:400px"><div style="font-size:48px;margin-bottom:16px">&#128274;</div><div style="color:#e6edf3;font-size:20px;font-weight:600;margin-bottom:8px">Tax-viewer</div><div style="color:#8b949e;font-size:14px;margin-bottom:24px">&#35831;&#36755;&#20837;&#35775;&#38382;&#23494;&#30721;</div><input id="pwInput" type="password" placeholder="&#23494;&#30721;" style="width:100%;padding:12px 16px;border:1px solid #30363d;border-radius:8px;background:#0d1117;color:#e6edf3;font-size:16px;outline:none;box-sizing:border-box"><div id="pwErr" style="color:#f85149;font-size:13px;margin-top:8px;display:none">&#23494;&#30721;&#38169;&#35823;&#65292;&#35831;&#37325;&#35797;</div><button id="pwBtn" style="width:100%;margin-top:16px;padding:12px;background:#238636;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;font-weight:600">&#36827;&#20837;</button></div></div>';
+  document.getElementById('pwInput').focus();
+  document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('pwBtn').click()});
+  document.getElementById('pwBtn').addEventListener('click',function(){
+    var v=document.getElementById('pwInput').value;
+    if(v===_pw){sessionStorage.setItem('pw_ok','1');sessionStorage.setItem('pw',v);document.body.innerHTML='<div style="padding:40px;color:#0f0;font-size:24px">密码正确，正在加载...</div>';setTimeout(function(){location.reload()},500)}
+    else{document.getElementById('pwErr').style.display='block';document.getElementById('pwInput').value='';document.getElementById('pwInput').focus()}
+  });
+}
+var _pwBlocked=false;
+if(GH_TOKEN&&!PW_AUTHED){showPwGate();_pwBlocked=true;}else{}
+
+// ===== 记录持久化（用户勾选/备注/状态，刷新与重新交付都不丢）=====
+var EMB = (typeof window!=='undefined' && window.__EMBEDDED_SHARED__) ? window.__EMBEDDED_SHARED__ : {};
+function _readRec(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}}
+function _pickRec(mainKey,bakKey,seed){
+  var main=_readRec(mainKey)||{},bak=_readRec(bakKey)||{};
+  // 主 key 被误清时，用条目更全的备份兜底
+  var best=(Object.keys(bak).length>Object.keys(main).length)?bak:main;
+  var out={},k;
+  seed=seed||{};for(k in seed){if(seed.hasOwnProperty(k))out[k]=seed[k];} // 文件基线先入
+  for(k in best){if(best.hasOwnProperty(k))out[k]=best[k];}                // 本机记录覆盖（用户优先）
+  return out;
+}
+function restoreRecords(){
+  NOTES=_pickRec('payrollNotes','payrollNotesBak',EMB.notes);
+  RISK_STATUS=_pickRec('payrollRiskStatus5','payrollRiskStatus5Bak',EMB.riskStatus);
+  TAX_RULES=_pickRec('payrollRules','payrollRulesBak',EMB.payrollRules);
+  persistRecords();
+}
+function recStatText(){
+  var rc=Object.keys(NOTES).filter(function(k){return k.indexOf('RC|')===0}).length;
+  var st=localStorage.getItem('payrollRecordsStamp')||'';
+  return L('✅ 记录已自动保存（备注 ','✅ Records auto-saved (notes ')+Object.keys(NOTES).length+L(' 条 · 勾选 ',' · checkboxes ')+rc+L(' 项 · 状态 ',' · statuses ')+Object.keys(RISK_STATUS).length+' 项）'
+       + (st?' · '+st.slice(0,16).replace('T',' '):'');
+}
+function refreshRecStat(){var el=document.getElementById('recStat');if(el)el.textContent=recStatText();}
+function persistRecords(){
+  try{
+    var n=JSON.stringify(NOTES),r=JSON.stringify(RISK_STATUS),t=JSON.stringify(TAX_RULES);
+    localStorage.setItem('payrollNotes',n);        localStorage.setItem('payrollNotesBak',n);
+    localStorage.setItem('payrollRiskStatus5',r);  localStorage.setItem('payrollRiskStatus5Bak',r);
+    localStorage.setItem('payrollRules',t);        localStorage.setItem('payrollRulesBak',t);
+    localStorage.setItem('payrollRecordsStamp',new Date().toISOString());
+  }catch(e){}
+  try{refreshRecStat()}catch(e){}
+}
+
+function init(){
+  restoreRecords();
+  applySeed();
+  // 双模式: 带 token=xxx 访问 → 从云端拉密文数据(最新); 无 token → 用内嵌快照(离线单文件)
+  if(GH_TOKEN){
+    loadDataFromGitHub();
+  } else {
+    DATA = __DATA__;
+    ENTRIES_DATA = {};
+    render();
+    apiLoad();
+  }
+}
+function loadDataFromGitHub(){
+  document.getElementById('app').innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0d1117;color:#58a6ff;font-size:18px">&#8987; Loading payroll data...</div>';
+  var tk=GH_TOKEN;
+  var apiBase='https://api.github.com/repos/'+GH_DATA_REPO+'/contents/';
+  var hdrs={'Authorization':'token '+tk,'Accept':'application/vnd.github.raw+json'};
+  fetch(apiBase+'payroll/viewer_data.json?ref=main',{headers:hdrs})
+  .then(function(r){if(!r.ok)throw new Error('data '+r.status);return r.json()})
+  .then(function(env){
+    if(!env||!env.ct){DATA=__DATA__;ENTRIES_DATA={};render();apiLoad();return}
+    var pw=sessionStorage.getItem('pw');
+    if(!pw){showPwGate();_pwBlocked=true;return}
+    return decryptEnvelope(env,pw).then(function(buf){
+      DATA=JSON.parse(new TextDecoder().decode(buf));
+      ENTRIES_DATA={};
+      try{localStorage.setItem('_cachedData',JSON.stringify({data:DATA,entries:{}}))}catch(e){}
+      render();apiLoad();
+    });
+  })
+  .catch(function(e){
+    var cached=localStorage.getItem('_cachedData');
+    if(cached){try{var cd=JSON.parse(cached);DATA=cd.data;ENTRIES_DATA=cd.entries||{};render();apiLoad()}catch(ex){showNoData()}}
+    else{showNoData()}
+  });
+}
+function showNoData(){
+  document.getElementById('app').innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0d1117;color:#f85149;font-size:18px;text-align:center"><div>&#9888; &#26080;&#27861;&#21152;&#36733;&#25968;&#25454;<br><span style="color:#8b949e;font-size:14px">&#35831;&#30830;&#20445;&#35777;&#35775;&#38382;&#38142;&#25509;&#21253;&#21547;token&#21442;&#25968;</span></div></div>';
+}
+function save(){persistRecords();apiSave({riskStatus:RISK_STATUS})}
+function setNote(k,v){if(v){NOTES[k]=v}else{delete NOTES[k]}persistRecords();apiSave({notes:NOTES})}
+function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function getRC(id){var raw=NOTES['RC|'+id]||'';var o={sel:[]};try{o=JSON.parse(raw)||{sel:[]}}catch(e){o={sel:[]}}if(!o.sel)o.sel=[];return o}
+function toggleRC(id,val,checked){var o=getRC(id);var i=o.sel.indexOf(val);if(checked&&i<0)o.sel.push(val);if(!checked&&i>=0)o.sel.splice(i,1);NOTES['RC|'+id]=JSON.stringify(o);persistRecords();apiSave({notes:NOTES})}
+function setRCDate(id,val){var o=getRC(id);o.payDate=val;NOTES['RC|'+id]=JSON.stringify(o);persistRecords();apiSave({notes:NOTES})}
+function rcCsv(id){var o=getRC(id);if(!o.sel||!o.sel.length)return'';var map={'1':'时间性差异','2':'未支付','3':'无需计提需核销','4':'其他'};var parts=o.sel.map(function(s){return map[s]||s});if(o.sel.indexOf('2')>=0&&o.payDate)parts.push('预计'+o.payDate+L('支付',' paid'));return parts.join('；')}
+function exportNotes(){
+  persistRecords();
+  var allData={notes:NOTES,riskStatus:RISK_STATUS,payrollRules:TAX_RULES,exportTime:new Date().toISOString(),version:'2.0'};
+  var blob=new Blob([JSON.stringify(allData,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='薪酬核对备注_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(a.href);
+  alert('记录已导出到「下载」文件夹。\n\n把这个文件发给 AI，下次更新看板时会自动带上你的勾选、备注和处理状态，换浏览器或清缓存也不会丢。');
+}
+function importNotes(ev){
+  var file=ev.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(data.notes){Object.assign(NOTES,data.notes);persistRecords()}
+      if(data.riskStatus){Object.assign(RISK_STATUS,data.riskStatus);persistRecords()}
+      if(data.payrollRules){Object.assign(TAX_RULES,data.payrollRules);saveTaxRules()}
+      var nCnt=Object.keys(data.notes||{}).length;
+      var rCnt=Object.keys(data.riskStatus||{}).length;
+      var tCnt=Object.keys(data.payrollRules||{}).length;
+      alert('导入成功！备注 '+nCnt+' 条，风险状态 '+rCnt+' 条，薪酬说明 '+tCnt+' 个主体');
+      render();
+    }catch(err){alert('导入失败：文件格式错误')}
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+}
+
+function fmt(v){if(v==null||v===undefined)return'-';if(Math.abs(v)<.005)return'-';return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtS(v){if(v==null||v===undefined)return'-';if(Math.abs(v)<.005)return'-';if(v<0)return'('+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+')';return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtP(v){if(v==null)return'-';return(v*100).toFixed(1)+'%'}
+function getMonths(ent){
+  var ms=new Set();
+  ent.accounts.forEach(function(a){
+    Object.keys(a.monthlyBreakdown||{}).forEach(function(m){ms.add(m)});
+    (a.subAccounts||[]).forEach(function(sa){Object.keys(sa.monthlyBreakdown||{}).forEach(function(m){ms.add(m)})});
+  });
+  var arr=Array.from(ms).sort();
+  return arr;
+}
+function monthLabel(m){var p=m.split('-');return p[0]+'年'+parseInt(p[1])+'月'}
+var LEVELS={high:'高',medium:'中',low:'低'};
+var LCSS={high:'hi',medium:'md',low:'lo'};
+
+function getEntries(entity,fullName){var ed=ENTRIES_DATA[entity];if(!ed)return[];return ed[fullName]||[]}
+
+function allRisks(){var r=[];DATA.forEach(function(e){e.risks.forEach(function(rk){r.push(Object.assign({},rk,{entity:e.entity,company:e.company}))})});return r}
+function cntLevel(lv){return openRisks().filter(function(r){var l=r._calc?r._calc.level:r.level;return l===lv}).length}
+function cntOpen(){return allRisks().filter(function(r){return (RISK_STATUS[r.id]||'open')==='open'}).length}
+function cntDone(){return allRisks().filter(function(r){return(RISK_STATUS[r.id]||'open')!=='open'}).length}
+
+function entLabel(e){return e.entity+(e.company?' - '+e.company:'')}
+function tcBadge(entityId,full){
+  var e=DATA.find(function(d){return d.entity===entityId});if(!e)return '';
+  var tc=e.ccy||'';if(!tc)return '';
+  return '<span style="margin-left:6px;font-size:'+(full?'12':'10')+'px;color:#94a3b8" title="本位币">💱'+tc+'</span>';
+}
+
+var TAX_RULES={};try{TAX_RULES=JSON.parse(localStorage.getItem('payrollRules')||'{}')}catch(e){TAX_RULES={}};
+function saveTaxRules(){persistRecords();apiSave({payrollRules:TAX_RULES})}
+function renderTaxRules(){
+  if(!ENTITY_FILTER)return '';
+  var ent=DATA.find(function(e){return e.entity===ENTITY_FILTER});if(!ent)return '';
+  var taxTypes=[];
+  ent.accounts.filter(function(a){return a.isParent}).forEach(function(acc){
+    var _t=nameTax(acc);if(taxTypes.indexOf(_t)<0)taxTypes.push(_t);
+  });
+  if(!taxTypes.length)return '';
+  var rules=TAX_RULES[ENTITY_FILTER]||{};
+  var h='<div class="sec"><div class="sec-t">📖 '+entLabel(ent)+L('薪酬项目说明</div>','Payroll Item Notes</div>');
+  h+='<div style="overflow-x:auto"><table class="rtable" style="font-size:12px"><tr>'+L('<th style="width:100px">薪酬项目</th><th>说明</th>','<th style="width:100px">Item</th><th>Note</th>')+'</tr>';
+  taxTypes.forEach(function(t){
+    var r=rules[t]||'';
+    h+='<tr><td class="ctr"><strong>'+t+'</strong></td><td contenteditable="true" style="min-height:28px;line-height:1.6;padding:6px 10px;outline:none" data-entity="'+ENTITY_FILTER+'" data-tax="'+t+'"'+(r?'':' data-placeholder="1"')+' onfocus="if(this.getAttribute(\'data-placeholder\')){this.innerText=\'\';this.removeAttribute(\'data-placeholder\');this.style.background=\'var(--bg3)\'}else{this.style.background=\'var(--bg3)\'}" oninput=\"saveTaxRule(this)\" onblur="this.style.background=\'\';saveTaxRule(this)">'+(r||'<span style="color:var(--tx2)">'+L('点击编辑薪酬项目说明…','Click to edit note...')+'</span>')+'</td></tr>';
+  });
+  h+='</table></div></div>';
+  return h;
+}
+function saveTaxRule(el){
+  var eid=el.getAttribute('data-entity'),tax=el.getAttribute('data-tax');
+  if(!TAX_RULES[eid])TAX_RULES[eid]={};
+  var txt=el.innerText.trim();
+  if(txt&&txt!==L('点击编辑薪酬项目说明…','Click to edit note...'))TAX_RULES[eid][tax]=txt;else delete TAX_RULES[eid][tax];
+  saveTaxRules();
+}
+function entShort(e){return e.entity}
+
+function render(){
+  buildIndex();
+  // 预计算复核结论（卡片/表格同源，等级以复核后为准）
+  allRisks().forEach(function(r){
+    var ent=DATA.find(function(d){return d.entity===r.entity});
+    var acc=acctOf(r.entity,r.accountCode);
+    r._acc=acc;r._calc=acc?calcAcc(ent,acc,curYear(),PERIOD.win):null;
+    r._tax=r._acc?nameTax(r._acc):r.taxType;
+  });
+  var app=document.getElementById('app');
+  var h='';
+  h+='<div class="hdr"><h1>'+L('💰 工资社保看板 · 应付职工薪酬','💰 Payroll & Benefits Dashboard')+'</h1><p class="sub">'+L('数据期间：','Data period: ')+ALL_YEARS[0]+' ~ '+ALL_YEARS[ALL_YEARS.length-1]+L('· 复核年度：',' · Review year: ')+curYear()+L('· 主体数：',' · Entities: ')+DATA.length+L('· 待处理风险：',' · Open risks: ')+cntOpen()+'</p></div>';
+  h+='<div style="text-align:center;margin:4px 0"><button class="fbtn" onclick="setLang(LANG===\'zh\'?\'en\':\'zh\')" title="Switch language">🌐 '+(LANG==='zh'?'English':'中文')+'</button></div>';
+  h+='<div class="summary-grid">';
+  [['high','hi',L('高风险','High')],['medium','md',L('中风险','Medium')],['low','lo',L('低风险','Low')]].forEach(function(x){
+    var act=RISK_FILTER===x[0]?' act':'';
+    h+='<div class="scard '+x[1]+act+'" onclick="setRiskFilter(RISK_FILTER===&quot;'+x[0]+'&quot;?null:&quot;'+x[0]+'&quot;)"><div class="val">'+cntLevel(x[0])+'</div><div class="lbl">'+x[2]+'</div></div>';
+  });
+  var actOk=RISK_FILTER==='done'?' act':'';
+  h+='<div class="scard ok'+actOk+'" onclick="setRiskFilter(RISK_FILTER===&quot;done&quot;?null:&quot;done&quot;)"><div class="val">'+cntDone()+'</div><div class="lbl">'+L('已处理','Done')+'</div></div>';
+  h+='</div>';
+  h+='<div class="fbar">'+L('<label>主体：</label>','<label>Entity:</label>')+'<select class="fsel" onchange="setEntity(this.value)">'+L('<option value="">全部主体</option>','<option value="">All entities</option>');
+  DATA.forEach(function(e){var sel=ENTITY_FILTER===e.entity?' selected':'';h+='<option value="'+e.entity+'"'+sel+'>'+entLabel(e)+'</option>'});
+  h+='</select>';
+  // Tax compliance badge next to entity filter
+  if(ENTITY_FILTER){var ent=DATA.find(function(e){return e.entity===ENTITY_FILTER});if(ent&&ent.ccy)h+=tcBadge(ent.entity,true)}
+  if(RISK_FILTER)h+='<div class="fbtn act" onclick="setRiskFilter(null)">'+L('✕ 清除筛选','✕ Clear filter')+'</div>';
+  h+='</div>';
+  h+=renderTaxRules();
+  h+=renderRiskTable();
+  if(ENTITY_FILTER){var ent=DATA.find(function(e){return e.entity===ENTITY_FILTER});if(ent)h+=renderEntityDetail(ent)}
+  h+='<div class="ebar" style="flex-wrap:wrap;gap:8px;align-items:center">'
+   + '<span id="recStat" style="font-size:11px;color:var(--ok)" title="备注/勾选/状态均自动保存在本机，刷新与更新看板都不会丢失">'+recStatText()+'</span>'
+   + '<button onclick="exportCSV()">'+L('📥 导出CSV','📥 Export CSV')+'</button>'
+   + '<button onclick="exportNotes()" title="导出后发给 AI，下次更新看板会自动带上这些记录">'+L('📤 导出记录（供更新用）','📤 Export records (for update)')+'</button>'
+   + '<button onclick="document.getElementById(\'impFile\').click()">'+L('📂 导入记录','📂 Import records')+'</button>'
+   + '<input type="file" id="impFile" accept=".json" style="display:none" onchange="importNotes(event)"></div>';
+  app.innerHTML=h;
+}
+
+
+// ==================== v2 复核引擎 ====================
+var PERIOD={year:null,win:5};
+var ACCT_INDEX={},ALL_YEARS=[];
+var SHOW_CLOSED=false;
+
+// ---------- 已确认结论继承（跨期稳定） ----------
+// riskStatus / 备注原按月存（entity-code-YYYY-MM），换期即失效；
+// 这里统一按「主体-科目」聚合为科目级结论，下期重新导数据后继续生效。
+function confOf(rid){return (typeof SEED_CONFIRMED!=='undefined'&&SEED_CONFIRMED[rid])||null}
+function isClosedRisk(r){var c=confOf(r.id);if(c)return !!c.closed;var st=RISK_STATUS[r.id];return st==='resolved'||st==='ignored'}
+function toggleClosed(){SHOW_CLOSED=!SHOW_CLOSED;render()}
+function closedRisks(){
+  return allRisks().filter(function(r){
+    if(ENTITY_FILTER&&r.entity!==ENTITY_FILTER)return false;
+    return isClosedRisk(r);
+  });
+}
+function openRisks(){
+  return allRisks().filter(function(r){
+    if(ENTITY_FILTER&&r.entity!==ENTITY_FILTER)return false;
+    return !isClosedRisk(r);
+  });
+}
+// 首次运行把导出的确认记录灌入本机（本机已有记录则以本机为准）
+function applySeed(){
+  try{
+    if(typeof SEED_RISK_STATUS!=='undefined'){
+      for(var k in SEED_RISK_STATUS){if(RISK_STATUS[k]===undefined)RISK_STATUS[k]=SEED_RISK_STATUS[k];}
+    }
+    if(typeof SEED_TAX_RULES!=='undefined'){
+      for(var e2 in SEED_TAX_RULES){if(!TAX_RULES[e2])TAX_RULES[e2]=SEED_TAX_RULES[e2];}
+    }
+  }catch(e){}
+}
+function confHtml(r){
+  var c=confOf(r.id);if(!c)return'<span style="color:var(--tx2);font-size:10px">—</span>';
+  var s='';
+  if(c.conflict)s+='<div style="color:var(--hi);font-size:10px;font-weight:600">⚠️ 状态已闭环但备注显示未闭环</div>';
+  if(c.cat==='(未填写原因)'){
+    // 只点了状态、没留依据 —— 闭环不可追溯，必须提示补填
+    s+='<div style="color:var(--md);font-size:11px;font-weight:600">⚠️ 仅标记已处理，未填写原因</div>';
+    s+='<div style="font-size:10px;color:var(--tx2)">已在「复核结论与处理」列补填，便于追溯</div>';
+    return s;
+  }
+  s+='<div style="font-size:11px"><b>'+c.cat+'</b>'+(c.month?'<span style="color:var(--tx2)"> ('+c.month+')</span>':'')+'</div>';
+  if(c.text)s+='<div style="font-size:10px;color:var(--tx2)">'+String(c.text).replace(/</g,'&lt;')+'</div>';
+  s+='<div style="font-size:10px;color:var(--ok)">🔁 已确认，本期不再重复提示</div>';
+  return s;
+}
+
+// #3 科目编码 -> 薪酬项目（权威映射，覆盖账套里错位的 parentName）
+var CODE_TAX={'2211.01':'工资','2211.02':'奖金','2211.03':'津贴','2211.04':'福利费','2211.05':'养老保险',
+  '2211.06':'医疗保险','2211.07':'失业保险','2211.08':'工伤保险','2211.09':'生育保险',
+  '2211.10':'住房公积金','2211.11':'商业保险','2211.12':'工会经费','2211.13':'职工教育经费',
+  '2211.14':'辞退福利','2211.15':'劳务费','2211.99':'其他'};
+function nameTax(acc){
+  if(!acc)return'';
+  if(CODE_TAX[acc.fullCode])return CODE_TAX[acc.fullCode];
+  var fn=(acc.fullName||'')+(acc.shortName||'');
+  var pairs=[['工资','工资'],['奖金','奖金'],['津贴','津贴'],['福利','福利费'],['养老','养老保险'],
+             ['医疗','医疗保险'],['失业','失业保险'],['工伤','工伤保险'],['生育','生育保险'],
+             ['公积金','住房公积金'],['商业保险','商业保险'],['工会','工会经费'],
+             ['教育经费','职工教育经费'],['辞退','辞退福利'],['劳务','劳务费']];
+  for(var i=0;i<pairs.length;i++){if(fn.indexOf(pairs[i][0])>=0)return pairs[i][1];}
+  return acc.parentName||acc.shortName||acc.fullCode;
+}
+function buildIndex(){
+  ACCT_INDEX={};var ys={};
+  DATA.forEach(function(e){e.accounts.forEach(function(a){
+    ACCT_INDEX[e.entity+'|'+a.fullCode]=a;
+    Object.keys(a.monthly||{}).forEach(function(m){ys[m.slice(0,4)]=1});
+    Object.keys(a.monthlyBreakdown||{}).forEach(function(m){ys[m.slice(0,4)]=1});
+  })});
+  ALL_YEARS=Object.keys(ys).sort().filter(function(y){return /^\d{4}$/.test(y)});
+}
+function curYear(){
+  if(PERIOD.year&&ALL_YEARS.indexOf(String(PERIOD.year))>=0)return String(PERIOD.year);
+  return ALL_YEARS.length?ALL_YEARS[ALL_YEARS.length-1]:'';
+}
+function setPeriodYear(v){PERIOD.year=v?parseInt(v,10):null;render()}
+function setPeriodWin(v){PERIOD.win=parseInt(v,10)||5;render()}
+function acctOf(entity,code){return ACCT_INDEX[entity+'|'+code]||null}
+
+// 核心：按「复核年度 + 次年窗口」累计重算，产出唯一结论
+function calcAcc(ent,acc,year,win){
+  var mo=acc.monthly||{};
+  var ms=Object.keys(mo).sort();
+  var Y=String(year),NY=String(parseInt(year,10)+1),PY=String(parseInt(year,10)-1);
+  var yms=ms.filter(function(m){return m.slice(0,4)===Y});
+  var nms=ms.filter(function(m){return m.slice(0,4)===NY});
+  var nwin=nms.filter(function(m){return parseInt(m.slice(5,7),10)<=win});
+  var A=0,P=0,Pn=0;
+  yms.forEach(function(m){A+=(mo[m].credit||0);P+=(mo[m].debit||0);});
+  nwin.forEach(function(m){Pn+=(mo[m].debit||0);});
+  var lastM=yms.length?yms[yms.length-1]:'';
+  var endBal=lastM?(mo[lastM].balance||0):(acc.closingBalance||0);
+  var opBal=0,pyM=ms.filter(function(m){return m.slice(0,4)===PY});
+  if(pyM.length){opBal=mo[pyM[pyM.length-1]].balance||0;}
+  else if(yms.length){var f0=mo[yms[0]]||{};opBal=(f0.balance||0)-(f0.credit||0)+(f0.debit||0);}
+  else{opBal=acc.openingBalance||0;}
+  var tol=Math.max(1000,Math.max(A,P,Math.abs(endBal))*0.01);
+  var net=A-P, netAdj=A-(P+Pn);
+  var label='-',level='low';
+  if(A<tol&&P<tol){
+    if(Math.abs(endBal)>tol){label=L('历史挂账','Legacy balance');level='medium';}
+    else{label=L('本期无发生','No activity');level='low';}
+  }else{
+    var overpay=P-A;
+    if(overpay>tol){
+      // 付多于提：先看能否被年初贷方余额解释
+      if(opBal>=overpay*0.9){label=L('支付以前年度薪酬','Paying prior-year payroll');level='low';}
+      else if(endBal<-tol){label=L('多付/预付','Overpaid/Prepaid');level='low';}
+      else{label=L('数据异常·待查','Data anomaly·check');level='high';}
+    }else if(net>tol&&endBal>0){label=L('计提未支付','Accrued unpaid');level=(net>Math.max(A,P)*0.2)?'high':'medium';}
+    else if(endBal<-tol){label=L('多付/预付','Overpaid/Prepaid');level='low';}
+    else{label=L('结算期在途','In settlement cycle');level='low';}
+  }
+  var flags=[];
+  if(Math.abs(net)>tol&&Math.abs(netAdj)<=Math.max(tol,Math.abs(net)*0.2)){
+    flags.push('次年'+nwin.length+'个月内已清付');
+    label=L('时间性差异·已清付','Timing·cleared');level='low';   // 时间性差异确认，改写主结论，避免与"计提未支付"矛盾
+  }
+  else if(Pn>tol&&Math.abs(netAdj)<Math.abs(net)){flags.push('次年已部分支付');}
+  var recon=opBal+A-P;
+  return {A:A,P:P,Pn:Pn,opBal:opBal,endBal:endBal,net:net,netAdj:netAdj,tol:tol,
+    label:label,level:level,flags:flags,yms:yms,nwin:nwin,tax:nameTax(acc),
+    recon:recon,reconOk:Math.abs(recon-endBal)<=Math.max(1,Math.abs(endBal)*0.005)};
+}
+function flagHtml(c){
+  if(!c)return'';
+  var s='';
+  c.flags.forEach(function(f){
+    var cls=/未导入/.test(f)?'color:var(--md)':'color:var(--ok)';
+    s+='<div style="font-size:10px;'+cls+'">'+(/未导入/.test(f)?'⚠️':'✅')+' '+f+'</div>';
+  });
+  return s;
+}
+function labelColor(lb){
+  if(lb===L('数据异常·待查','Data anomaly·check')||lb===L('计提未支付','Accrued unpaid'))return'hi';
+  if(lb===L('支付以前年度薪酬','Paying prior-year payroll')||lb===L('历史挂账','Legacy balance'))return'md';
+  return'ok';
+}
+// ==================== /v2 复核引擎 ====================
+
+function renderRiskTable(){
+  var YEAR=curYear();
+  var risks=allRisks();
+  if(ENTITY_FILTER)risks=risks.filter(function(r){return r.entity===ENTITY_FILTER});
+  if(RISK_FILTER&&RISK_FILTER!=='done')risks=risks.filter(function(r){return r.level===RISK_FILTER});
+  if(RISK_FILTER==='done')risks=risks.filter(function(r){return(RISK_STATUS[r.id]||'open')!=='open'});
+  risks.forEach(function(r){
+    var ent=DATA.find(function(d){return d.entity===r.entity});
+    var acc=acctOf(r.entity,r.accountCode);
+    r._acc=acc;r._calc=acc?calcAcc(ent,acc,YEAR,PERIOD.win):null;
+    r._tax=r._acc?nameTax(r._acc):r.taxType;
+  });
+  // 已确认闭环的单独分出来，默认不再重复提示
+  var closed=risks.filter(function(r){return isClosedRisk(r)});
+  var opened=risks.filter(function(r){return !isClosedRisk(r)});
+  // 矛盾项已被判为「未闭环」，归入待处理，故从 opened 里统计
+  var conflictN=opened.filter(function(r){var c=confOf(r.id);return c&&c.conflict}).length;
+  var noreasonN=closed.filter(function(r){var c=confOf(r.id);return c&&c.cat==='(未填写原因)'}).length;
+  var showAll=SHOW_CLOSED||RISK_FILTER==='done';
+  var list=showAll?opened.concat(closed):opened;
+  risks=list;
+  risks.sort(function(a,b){
+    var ord={high:0,medium:1,low:2};
+    var la=a._calc?a._calc.level:a.level,lb=b._calc?b._calc.level:b.level;
+    return (ord[la]-ord[lb])||(ord[a.level]-ord[b.level])||(a.entity.localeCompare(b.entity));
+  });
+  var h='<div class="sec"><div class="sec-t">'+L('⚠️ 风险事项汇总（待处理 ','⚠️ Risk Summary (open ')+opened.length+L('项 · 复核年度 ',' items · year ')+YEAR+L('· 跨年窗口 次年',' · cross-year window next ')+PERIOD.win+L('个月）',' months)')+'</div>';
+  h+='<div class="fbar"><span style="font-size:12px;color:var(--tx2)">'+L('已确认闭环 <b>','Confirmed closed <b>')+closed.length+L('</b> 项</span>','</b> items</span>')
+   + '<div class="fbtn'+(showAll?' act':'')+'" onclick="toggleClosed()">'+(showAll?L('▽ 隐藏已闭环','▽ Hide closed'):L('▷ 显示已闭环(','▷ Show closed(')+closed.length+')')+'</div>'
+   + (conflictN?'<span style="font-size:12px;color:var(--hi)">⚠️ '+conflictN+L('项「状态已闭环但备注显示未闭环」，需复核',' items: status closed but notes show open — review needed')+'</span>':'')
+   + (noreasonN?'<span style="font-size:12px;color:var(--md)">⚠️ '+noreasonN+L('项已闭环但未填原因，不可追溯',' items closed without reason — not auditable')+'</span>':'')
+   + '<span style="font-size:11px;color:var(--tx2)">'+L('已确认项按「主体-科目」继承，换期重新导数据后仍生效','Confirmed items persist per entity-account across data refreshes')+'</span></div>';
+  h+='<div style="overflow-x:auto"><table class="rtable"><tr>'+L('<th>主体</th><th>等级</th><th>薪酬项目</th><th>科目</th><th>当年计提</th><th>当年支付</th>','<th>Entity</th><th>Level</th><th>Payroll Item</th><th>Account</th><th>Accrual (YTD)</th><th>Payment (YTD)</th>')+L('<th>期末余额<br><span style="font-weight:400;font-size:10px">(计提−支付)</span></th><th>状态</th><th style="min-width:240px">复核结论与处理</th></tr>','<th>End Bal.<br><span style="font-weight:400;font-size:10px">(Accrual−Payment)</span></th><th>Status</th><th style="min-width:240px">Review Conclusion & Action</th></tr>');
+  risks.forEach(function(r){
+    var st=RISK_STATUS[r.id]||'open';var c=r._calc;var bal=r.lastBalance;
+    var lvl=c?c.level:r.level;
+    var netShown=(c&&c.net!=null)?c.net:bal;
+    var rc=getRC(r.id);
+    var rk='RK|'+r.id;var rv=NOTES[rk]||'';
+    h+='<tr>';
+    h+='<td class="ctr"><strong>'+r.entity+'</strong><br><span style="font-size:10px;color:var(--tx2)">'+(r.company||'')+'</span></td>';
+    h+='<td class="ctr"><span class="badge '+LCSS[lvl]+'">'+LEVELS[lvl]+'</span></td>';
+    h+='<td>'+r._tax+'</td>';
+    h+='<td style="font-size:11px;white-space:nowrap">'+(r.accountCode||'-')+(r._acc?'<br><span style="font-size:10px;color:var(--tx2)">'+((r._acc.shortName||r._acc.fullName||'').replace(/^　+/,''))+'</span>':'')+'</td>';
+    // 当年计提 / 当年支付 / 期末余额（差异列已合并入期末余额）
+    if(c){
+      h+='<td class="num" style="font-size:11px">'+fmt(c.A)+'</td>';
+      h+='<td class="num" style="font-size:11px">'+fmt(c.P)+'</td>';
+    }else{
+      h+='<td class="num">-</td><td class="num">-</td>';
+    }
+    h+='<td class="num'+(netShown<0?' neg':'')+'" style="font-size:12px">'+(netShown!=null?fmtS(netShown):'-')+'</td>';
+    h+='<td class="ctr"><span class="stbadge '+st+'" onclick="cycleStatus(&quot;'+r.id+'&quot;)">'+({open:L('待处理','Open'),resolved:L('✓已处理','✓ Done'),ignored:L('⊘忽略','⊘ Ignore')}[st])+'</span></td>';
+    // 复核结论 + 处理方式（合并列，置于末列）
+    h+='<td style="text-align:left;min-width:240px">';
+    if(c){
+      h+='<div><span class="badge '+labelColor(c.label)+'">'+c.label+'</span>'+flagHtml(c)+'</div>';
+    }else{
+      h+='<div style="font-size:12px">'+(r.type||'-')+'</div>';
+    }
+    h+='<div style="font-size:10px;color:var(--tx2);margin-top:5px;font-weight:600">'+L('处理方式（可多选）：','Action taken (multi-select):')+'</div>';
+    h+='<div style="font-size:11px;line-height:1.55">';
+    h+='<label style="display:block"><input type="checkbox" '+(rc.sel.indexOf('1')>=0?'checked':'')+' onclick="toggleRC(&quot;'+r.id+'&quot;,&quot;1&quot;,this.checked)">'+L('1. 时间性差异</label>','1. Timing difference</label>');
+    h+='<label style="display:block"><input type="checkbox" '+(rc.sel.indexOf('2')>=0?'checked':'')+' onclick="toggleRC(&quot;'+r.id+'&quot;,&quot;2&quot;,this.checked)">'+L('2. 未支付，预计支付时间 ','2. Unpaid, expected pay date ')+'<input type="text" value="'+escAttr(rc.payDate||'')+'" placeholder="如2027-01" size="10" style="font-size:10px;border:1px solid var(--bd);border-radius:3px;padding:1px 3px;background:transparent;color:var(--tx);font-family:inherit" oninput="setRCDate(&quot;'+r.id+'&quot;,this.value)"></label>';
+    h+='<label style="display:block"><input type="checkbox" '+(rc.sel.indexOf('3')>=0?'checked':'')+' onclick="toggleRC(&quot;'+r.id+'&quot;,&quot;3&quot;,this.checked)">'+L('3. 无需计提，需核销</label>','3. No accrual needed, write-off required</label>');
+    h+='<label style="display:block"><input type="checkbox" '+(rc.sel.indexOf('4')>=0?'checked':'')+' onclick="toggleRC(&quot;'+r.id+'&quot;,&quot;4&quot;,this.checked)">'+L('4. 其他</label>','4. Other</label>');
+    h+='</div>';
+    h+='<textarea rows="2" placeholder="备注：核实说明…" data-enph="Notes: explanation..." style="width:100%;margin-top:4px;background:transparent;border:1px solid var(--bd);border-radius:3px;padding:3px 5px;color:var(--tx);font-size:11px;resize:vertical;font-family:inherit" oninput="setNote(&quot;'+rk+'&quot;,this.value)" onfocus="this.style.borderColor=\'var(--p)\'" onblur="this.style.borderColor=\'var(--bd)\'">'+rv.replace(/</g,'&lt;')+'</textarea>';
+    h+='</td>';
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  h+='<div style="font-size:11px;color:var(--tx2);margin-top:4px">数据口径：当年计提＝复核年度内科目贷方发生额合计；当年支付＝借方发生额合计；期末余额＝当年计提−当年支付（本年净额，不含以前年度挂账）。容差＝max(1000元, 计提/支付/期末余额三者最大值的1%)，差额在容差内视为相符。等级与结论均以复核重算为准。</div>';
+  h+='<div style="font-size:11px;color:var(--tx2);margin-top:5px"><b style="color:var(--tx)">复核结论判定方式（按优先级自动判定）：</b><br>'
+   +'① <b>时间性差异·已清付</b>（最终覆盖项）：当年计提＞支付产生差额，但该差额在次年1~N月（跨年窗口）内已基本付清 → 统一改判为正常时间差，不判计提未支付。<br>'
+   +'② <b>本期无发生 / 历史挂账</b>：当年计提与支付均无发生；若仍有期末余额则为「历史挂账」，否则「本期无发生」。<br>'
+   +'③ <b>支付以前年度薪酬</b>：当年支付＞计提，且多付部分可由年初贷方余额（上年结转未付）解释 → 属支付往年薪酬，非本年异常。<br>'
+   +'④ <b>计提未支付</b>：当年计提＞支付且期末仍为贷方余额（差额超容差）→ 已计提但未付足；差额较大判高风险、较小判中风险。<br>'
+   +'⑤ <b>多付/预付</b>：期末为借方余额（付多于提）。<br>'
+   +'⑥ <b>数据异常·待查</b>：付多于提，既无法由年初挂账解释、期末又非借方余额 → 需核查，判高风险。<br>'
+   +'⑦ <b>结算期在途</b>：计提与支付基本匹配、期末余额在容差内 → 属正常结算周期（薪酬通常当月计提次月支付）。</div>';
+  h+='<div style="font-size:11px;color:var(--tx2);margin-top:5px">处理方式请手动勾选（可多选）：① 时间性差异 ② 未支付（预计支付时间填括号内）③ 无需计提，需核销 ④ 其他。</div>';
+  h+='</div>';return h;
+}
+
+
+function renderEntityDetail(ent){
+  var YEAR=curYear();
+  var ALLM=getMonths(ent);ALLM.sort();
+  var ML=ALLM.map(function(m){return monthLabel(m)});
+  // 月份不在数据窗口内（如 2028-07 等越界值）→ 明确标为待核，不把异常日期当结论展示
+  var safeM=function(mk){var mi=ALLM.indexOf(mk);return mi>=0?ML[mi]:'⚠️月份待核'};
+  // 状态标签聚合：同一「结果月份+类型」的多笔计提明细合并为一条，避免逐笔重复渲染
+  // 每笔金额独立、合计恰等于当月计提，合并只影响显示，不改变任何金额口径
+  var aggTags=function(apb,curM){
+    var g={},ks=[];
+    (apb||[]).forEach(function(x){
+      var raw=x.paidByMonth||x.offsetByMonth||'',kind,txt,back=false;
+      if(x.paidByMonth){kind='P';back=!!(raw&&raw<curM);txt='✅'+safeM(raw)+L('支付',' paid');}
+      else if(x.offsetByMonth){kind='O';txt='✅'+safeM(raw)+L(L('冲销','Offset'),' offset');}
+      else{kind='U';txt='⚠️未付';}
+      var k=kind+'|'+((raw&&ALLM.indexOf(raw)<0)?'BAD':raw);
+      if(!g[k]){g[k]={txt:txt,n:0,amt:0,raw:raw,back:back};ks.push(k)}
+      g[k].n++;g[k].amt+=(x.amount||0);
+    });
+    ks.sort();
+    return ks.map(function(k){var o=g[k];
+      return '<span title="金额 '+fmt(o.amt)+(o.raw?' · 配对月份 '+o.raw:'')+'">'+o.txt+(o.n>1?' ×'+o.n+'笔':'')+(o.back?L('（倒挂·待核）',' (backlog·check)'):'')+'</span>';
+    }).join(' ');
+  };
+  var h='<div class="sec"><div class="sec-t">📋 '+entLabel(ent)+tcBadge(ent.entity,true)+L('各薪酬项目计提 vs 支付明细</div>','Accrual vs Payment by payroll item</div>');
+  h+='<div class="fbar">'+L('<label>复核年度：</label>','<label>Review year:</label>')+'<select class="fsel" onchange="setPeriodYear(this.value)">';
+  ALL_YEARS.forEach(function(y){h+='<option value="'+y+'"'+(y===YEAR?' selected':'')+'>'+y+'年</option>'});
+  h+='</select>'+L('<label>跨年窗口：</label>','<label>Cross-year window:</label>')+'<select class="fsel" onchange="setPeriodWin(this.value)">';
+  [3,5,6,12].forEach(function(w){h+='<option value="'+w+'"'+(w===PERIOD.win?' selected':'')+'>'+L('次年','Next yr ')+w+L('个月</option>',' months</option>')});
+  h+='</select><span style="font-size:11px;color:var(--tx2)">'+L('跨年窗口用于消化时间性差异：当年计提、次年支付（如年终奖计提后次年发放）的，不再判为异常','Cross-year window absorbs timing differences: accrue this year, pay next year (e.g. year-end bonus) is not flagged')+'</span></div>';
+
+  ent.accounts.filter(function(a){return a.isParent}).forEach(function(acc){
+    var bd=acc.monthlyBreakdown||{};var monthly=acc.monthly||{};
+    var hasData=ALLM.some(function(m){return bd[m]&&(bd[m].hasAccrual||bd[m].hasPayment||bd[m].entryCount>0)});
+    if(!hasData)return;
+    var TAX=nameTax(acc);
+    var c=calcAcc(ent,acc,YEAR,PERIOD.win);
+    var hasRisk=ent.risks.some(function(r){return r.accountCode===acc.parentCode});
+    h+='<div class="dpanel'+(hasRisk?' open':'')+'">';
+    h+='<div class="dhdr" onclick="toggleP(this)"><h3>'+TAX+' <span style="font-size:11px;color:var(--tx2)">'+acc.fullCode+'</span> <span class="badge '+labelColor(c.label)+'" style="font-size:10px">'+c.label+'</span>'+(hasRisk?' ⚠️':'')+'</h3><span style="font-size:13px">'+fmtS(c.endBal)+'</span></div>';
+    h+='<div class="dbody">';
+
+    // ---------- L('累计对比','YTD Comparison')（v2：按复核年度重算，与下表同源） ----------
+    if(c.A>100||c.P>100){
+      var maxV=Math.max(c.A,c.P,1);
+      h+='<div style="margin:6px 0;padding:8px;background:var(--sf2);border-radius:6px">';
+      h+='<div style="font-size:12px;font-weight:600;margin-bottom:2px">'+L('累计对比','YTD Comparison')+'</div>';
+      h+='<div style="font-size:10px;color:var(--tx2);margin-bottom:4px">'+L('口径期间：','Period: ')+YEAR+L('年',' yr ')+(c.yms.length?L('（','(')+c.yms[0]+' ~ '+c.yms[c.yms.length-1]+L('，',', ')+c.yms.length+L('个月）',' months)'):L('（该年度无数据）','(no data this year)'))+'</div>';
+      h+='<div class="cmp-row">'+L('<span class="cmp-lbl">计提</span>','<span class="cmp-lbl">Accrual</span>')+'<div class="cmp-bar acc" style="width:'+Math.max(c.A/maxV*100,2)+'%"></div><span class="cmp-val">'+fmt(c.A)+'</span></div>';
+      h+='<div class="cmp-row">'+L('<span class="cmp-lbl">支付</span>','<span class="cmp-lbl">Payment</span>')+'<div class="cmp-bar pay" style="width:'+Math.max(c.P/maxV*100,2)+'%"></div><span class="cmp-val">'+fmt(c.P)+'</span></div>';
+      var gapCls=Math.abs(c.netAdj)>c.tol?'color:var(--hi)':'color:var(--ok)';
+      h+='<div style="font-size:11px;margin-top:3px">'+L('当年差额：','Net diff (year): ')+fmtS(c.net)+'</div>';
+      h+='<div style="font-size:11px;'+gapCls+'">'+L('含次年窗口调整后差额：<strong>','Adj. diff incl. next-yr window: <strong>')+fmtS(c.netAdj)+'</strong></div>';
+      if(c.Pn>0.005){h+='<div style="font-size:10px;color:var(--tx2)">'+L('其中次年窗口（','Of which next-yr window (')+c.nwin.length+L('个月）已付 ',' months) paid ')+fmt(c.Pn)+'</div>';}
+      h+=flagHtml(c);
+      // 勾稽
+      var rc=c.reconOk?'color:var(--ok)':'color:var(--md)';
+      h+='<div style="font-size:10px;'+rc+';margin-top:3px">'+(c.reconOk?'✅':'⚠️')+L('勾稽：期初 ','Recon: opening ')+fmtS(c.opBal)+' + 计提 '+fmt(c.A)+L(' − 支付 ',' − payment ')+fmt(c.P)+' = '+fmtS(c.recon)+L(' ｜ 账面期末 ',' | book end bal. ')+fmtS(c.endBal)+'</div>';
+      if(acc.totalAccrual||acc.totalPayment){
+        h+='<div style="font-size:10px;color:var(--tx2);margin-top:2px">'+L('参考（全口径，含历史年度）：计提 ','All-time (incl. prior years): accrual ')+fmt(acc.totalAccrual)+L(' / 支付 ',' / payment ')+fmt(acc.totalPayment)+'</div>';
+      }
+      h+='</div>';
+    }
+
+    h+='<table class="ap-tbl"><tr>'+L('<th>月份</th><th>贷方(计提)</th><th>借方(支付)</th><th>冲销调整</th><th>月末余额</th><th>方向</th><th>状态</th><th>备注</th>','<th>Month</th><th>Credit (Accrual)</th><th>Debit (Payment)</th><th>Offset</th><th>End Bal.</th><th>Dir</th><th>Status</th><th>Notes</th>')+'</tr>';
+    ALLM.forEach(function(m,i){
+      var d=bd[m]||{};var md=monthly[m]||{};
+      if(!d||(!d.hasAccrual&&!d.hasPayment&&!d.hasOffset&&d.entryCount===0))return;
+      var accrual=(d.accrualCredit||0)-(d.accrualDebit||0);
+      var payment=(d.paymentDebit||0)-(d.paymentCredit||0);
+      var offset=Math.abs((d.offsetCredit||0)-(d.offsetDebit||0));
+      var bal=md.balance||0;var dir=md.direction||'';
+      var statusCls='',statusTxt='';
+      var fmtM=safeM;
+      if(d.hasAccrual&&!d.hasPayment){
+        var apb=d.accrualPaidBy||[];
+        var allResolved=apb.length>0&&apb.every(function(x){return x.paidByMonth||x.offsetByMonth});
+        var noneResolved=apb.length>0&&apb.every(function(x){return !x.paidByMonth&&!x.offsetByMonth});
+        if(allResolved){
+          statusCls='good';statusTxt=aggTags(apb,m);
+        }else if(!noneResolved){
+          statusCls='warn';statusTxt=aggTags(apb,m)+(bal>1?' 累计未付'+fmt(bal):'');
+        }else{
+          if(Math.abs(bal)<1){statusCls='good';statusTxt='✅余额已清';}
+          else{statusCls='warn';statusTxt='⚠️累计未付'+fmt(bal);}
+        }
+      }else if(d.hasPayment&&d.hasAccrual){
+        var pfa=d.paymentForAccrual||[];var apb2=d.accrualPaidBy||[];
+        var pfaByMonth={};pfa.forEach(function(x){if(x.forAccrualMonth){var k=x.forAccrualMonth;pfaByMonth[k]=(pfaByMonth[k]||0)+x.amount}});
+        var badN=0;var payDesc=[];
+        Object.keys(pfaByMonth).sort().forEach(function(am){
+          if(ALLM.indexOf(am)<0){badN++;payDesc.push('配对月份待核('+fmt(pfaByMonth[am])+')');}
+          else{payDesc.push(fmtM(am)+fmt(pfaByMonth[am]));}
+        });
+        var payHead=badN>0?'⚠️ ':L('✅付','✅Paid ');
+        var allPaid=apb2.every(function(x){return x.paidByMonth});var hasOverpay=bal<-1;
+        if(allPaid&&!hasOverpay){statusCls=badN>0?'warn':'good';statusTxt=payDesc.length>0?payHead+payDesc.join('+'):L('✅正常','✅ OK');
+          var fu=apb2.filter(function(x){return x.paidByMonth&&x.paidByMonth>m});
+          if(fu.length){var fm={};fu.forEach(function(x){fm[x.paidByMonth]=(fm[x.paidByMonth]||0)+(x.amount||0)});
+            statusTxt+=L(' ｜ 本月计提',' | this month accrual ')+Object.keys(fm).sort().map(function(k){return '✅'+safeM(k)+L('付清',' cleared')}).join('+');}}
+        else if(allPaid&&hasOverpay){statusCls=badN>0?'warn':'good';statusTxt=payHead+payDesc.join('+')+L('，多付',', overpaid ')+fmt(Math.abs(bal));}
+        else{var unpaidAmt=apb2.filter(function(x){return !x.paidByMonth}).reduce(function(s,x){return s+x.amount},0);
+          statusCls='warn';statusTxt=(payDesc.length>0?payHead+payDesc.join('+'):'')+(unpaidAmt>0?L(' ⚠️累计未付',' ⚠️Accrued unpaid')+fmt(bal>1?bal:unpaidAmt):'');}
+      }else if(d.hasPayment&&!d.hasAccrual){
+        var pfa3=d.paymentForAccrual||[];var matched=pfa3.filter(function(x){return x.forAccrualMonth});
+        if(matched.length>0){
+          var pb={};matched.forEach(function(x){var k=x.forAccrualMonth;pb[k]=(pb[k]||0)+x.amount});
+          var pd=[];Object.keys(pb).sort().forEach(function(am){pd.push(fmtM(am)+fmt(pb[am]))});
+          statusCls='good';statusTxt=L('✅付','✅Paid ')+pd.join('+')+(bal<-1?L('，多付',', overpaid ')+fmt(Math.abs(bal)):'');
+        }else{statusCls='good';statusTxt='✅支付'}
+      }else if(d.hasOffset&&!d.hasAccrual&&!d.hasPayment){statusTxt=L(L('冲销','Offset'),' offset');}
+      else{statusTxt='-'}
+      // 导入新月份后按账面余额刷新的历史预警：若逐笔配对与账面余额不吻合，明确标注待核
+      if(d.pairingReview&&statusTxt.indexOf('累计未付')<0){statusTxt+='<span style="color:var(--md);font-size:10px"> （账面已付清·配对待核）</span>';}
+      var nk=ent.entity+'-'+acc.parentCode+'-'+m;var nv=NOTES[nk]||'';
+      var offsetTxt='-';
+      if(offset>1){
+        offsetTxt=fmt(offset);
+        var opr=d.offsetPaymentReversal||[];
+        if(opr.length>0){var ob={};opr.forEach(function(x){var k=x.forPaymentMonth;ob[k]=(ob[k]||0)+x.amount});
+          var od=[];Object.keys(ob).sort().forEach(function(pm){od.push('冲'+fmtM(pm)+fmt(ob[pm]))});offsetTxt=od.join('+');}
+        var ofa=d.offsetForAccrual||[];
+        if(ofa.length>0&&opr.length===0){var oa={};ofa.forEach(function(x){if(x.forAccrualMonth){var k=x.forAccrualMonth;oa[k]=(oa[k]||0)+x.amount}});
+          var ad=[];Object.keys(oa).sort().forEach(function(am){ad.push('冲'+fmtM(am)+fmt(oa[am]))});if(ad.length>0)offsetTxt=ad.join('+');}
+      }
+      h+='<tr><td class="lbl">'+ML[i]+'</td><td>'+fmt(accrual)+'</td><td>'+fmt(payment)+'</td><td style="font-size:10px">'+offsetTxt+'</td><td class="'+(bal<0?'neg':'')+'">'+fmtS(bal)+'</td><td style="text-align:center">'+dir+'</td><td class="'+statusCls+'" style="text-align:center;font-size:11px">'+statusTxt+'</td><td style="text-align:center;font-size:11px;min-width:120px"><input type="text" value="'+nv.replace(/"/g,'&quot;')+'" placeholder="点击添加备注" style="width:100%;background:transparent;border:1px solid var(--bd);border-radius:3px;padding:2px 4px;color:var(--tx);font-size:11px;text-align:center" oninput="setNote(&quot;'+nk+'&quot;,this.value)" onfocus="this.style.borderColor=\'var(--p)\'" onblur="this.style.borderColor=\'var(--bd)\'" /></td></tr>';
+    });
+    h+='</table>';
+
+    ent.accounts.filter(function(a){return a.parentCode===acc.parentCode&&!a.isParent}).forEach(function(sa){
+      var sbd=sa.monthlyBreakdown||{};var smd=sa.monthly||{};
+      var hasSub=ALLM.some(function(m){return sbd[m]&&(sbd[m].hasAccrual||sbd[m].hasPayment||sbd[m].entryCount>0)});
+      var isVatSub=acc.parentCode==='2221.01';
+      var subBalSource=isVatSub?monthly:smd;
+      if(!hasSub)return;
+      var sc=calcAcc(ent,sa,YEAR,PERIOD.win);
+      h+='<div style="margin-top:8px;font-size:11px;color:var(--tx2);padding-left:8px">└ '+sa.shortName+' <span style="font-size:10px">'+sa.fullCode+' 计提'+fmt(sc.A)+' / 支付'+fmt(sc.P)+' / 期末'+fmtS(sc.endBal)+'</span></div>';
+      h+='<table class="ap-tbl"><tr>'+L('<th>月份</th><th>贷方(计提)</th><th>借方(支付)</th><th>月末余额</th><th>状态</th><th>备注</th>','<th>Month</th><th>Credit (Accrual)</th><th>Debit (Payment)</th><th>End Bal.</th><th>Status</th><th>Notes</th>')+'</tr>';
+      ALLM.forEach(function(m,i){
+        var d=sbd[m]||{};var md=smd[m]||{};
+        if(!d||(!d.hasAccrual&&!d.hasPayment&&!d.hasOffset&&d.entryCount===0))return;
+        var accrual=(d.accrualCredit||0)-(d.accrualDebit||0);
+        var payment=(d.paymentDebit||0)-(d.paymentCredit||0);
+        var sCls='',sTxt='';
+        if(d.hasAccrual&&!d.hasPayment){
+          var apb=d.accrualPaidBy||[];
+          var allR=apb.length>0&&apb.every(function(x){return x.paidByMonth||x.offsetByMonth});
+          var noneR=apb.length>0&&apb.every(function(x){return !x.paidByMonth&&!x.offsetByMonth});
+          if(allR){sCls='good';sTxt=aggTags(apb,m);}
+          else if(!noneR){sCls='warn';sTxt=aggTags(apb,m);}
+          else{sCls='warn';sTxt=L('⚠️计提未付','⚠️Accrued unpaid');}
+        }else if(d.hasPayment&&d.hasAccrual){
+          var apb2=d.accrualPaidBy||[];var allP2=apb2.every(function(x){return x.paidByMonth||x.offsetByMonth});
+          sCls=allP2?'good':'warn';sTxt=allP2?L('✅正常','✅ OK'):L('⚠️部分计提未付','⚠️Partially unpaid');
+        }else if(d.hasPayment&&!d.hasAccrual){
+          var pfa=d.paymentForAccrual||[];var mt=pfa.filter(function(x){return x.forAccrualMonth});
+          if(mt.length>0){var ua=[];mt.forEach(function(x){if(ua.indexOf(x.forAccrualMonth)<0)ua.push(x.forAccrualMonth)});
+            sCls='good';sTxt='✅支付'+ua.map(safeM).join('+')+'计提';}
+          else{sCls='good';sTxt='✅支付';}
+        }else if(d.hasOffset&&!d.hasAccrual&&!d.hasPayment){
+          var ofa=d.offsetForAccrual||[];var omt=ofa.filter(function(x){return x.forAccrualMonth});
+          if(omt.length>0){var ou=[];omt.forEach(function(x){if(ou.indexOf(x.forAccrualMonth)<0)ou.push(x.forAccrualMonth)});
+            sCls='';sTxt=L(L('冲销','Offset'),' offset')+ou.map(safeM).join('+')+'计提';}
+          else{sTxt=L(L('冲销','Offset'),' offset');}
+        }
+        if(d.pairingReview&&sTxt.indexOf('累计未付')<0){sTxt+='<span style="color:var(--md);font-size:10px"> （账面已付清·配对待核）</span>';}
+        var snk=ent.entity+'-'+sa.fullCode+'-'+m;var snv=NOTES[snk]||'';
+        var subBal=(subBalSource[m]||{}).balance||0;
+        h+='<tr><td class="lbl">'+ML[i]+'</td><td>'+fmt(accrual)+'</td><td>'+fmt(payment)+'</td><td class="'+(subBal<0?'neg':'')+'">'+fmtS(subBal)+'</td><td class="'+sCls+'" style="text-align:center;font-size:11px">'+sTxt+'</td><td style="text-align:center;font-size:11px;min-width:120px"><input type="text" value="'+snv.replace(/"/g,'&quot;')+'" placeholder="点击添加备注" style="width:100%;background:transparent;border:1px solid var(--bd);border-radius:3px;padding:2px 4px;color:var(--tx);font-size:11px;text-align:center" oninput="setNote(&quot;'+snk+'&quot;,this.value)" onfocus="this.style.borderColor=\'var(--p)\'" onblur="this.style.borderColor=\'var(--bd)\'" /></td></tr>';
+      });
+      h+='</table>';
+    });
+    var entryCount=ALLM.reduce(function(s,m){return s+(bd[m]?bd[m].entryCount||0:0)},0);
+    if(entryCount>0){var eId='ent_'+ent.entity+'_'+acc.fullCode.replace(/\./g,'_');
+      h+='<div style="margin-top:8px"><a href="#" onclick="toggleE(this,&quot;'+ent.entity+'&quot;,&quot;'+acc.fullName+'&quot;,&quot;'+eId+'&quot;);return false" style="font-size:11px;color:var(--p);text-decoration:none">▶ 查看逐笔明细('+entryCount+'笔)</a></div><div class="entries" id="'+eId+'" style="display:none"></div>'}
+    h+='</div></div>';
+  });
+  h+='<div style="font-size:11px;color:var(--tx2);margin-top:8px;line-height:1.6">状态列口径：按「配对结果月份 + 类型」合并显示，同一月份的多笔计提只显示一条并标注 ×N笔（鼠标悬停可看金额）；<b>金额未被重复计入</b>，逐笔合计＝当月计提。计提↔支付的对应关系是按账面金额推算的，<b>非凭证关联</b>，仅作趋势参考；标「⚠️月份待核」＝配对月份超出数据窗口，「（倒挂·待核）」＝支付月份早于计提月份，两者均需回查原始凭证，不作为发放或申报依据。<b>每次导入新月份，历史月份的「累计未付」预警会按最新支付数据重新配对刷新（先计提先付、已配对支付不重复认领），已付清的旧月份不再显示预警；仅最新月份仍未付的部分保留提示。</b></div>';
+  h+='</div>';return h;
+}
+
+function setEntity(v){ENTITY_FILTER=v||null;render()}
+function setRiskFilter(v){RISK_FILTER=v;render()}
+function cycleStatus(id){var c=RISK_STATUS[id]||'open';RISK_STATUS[id]={open:'resolved',resolved:'ignored',ignored:'open'}[c];save();render()}
+function toggleP(el){el.parentElement.classList.toggle('open')}
+function toggleE(a,entity,fullName,containerId){
+  var d=document.getElementById(containerId);
+  if(d.style.display==='none'){d.style.display='block';a.textContent='▼ '+a.textContent.substring(2);if(!d.dataset.loaded){renderEntries(getEntries(entity,fullName),d);d.dataset.loaded='1'}}
+  else{d.style.display='none';a.textContent='▶ '+a.textContent.substring(2)}
+}
+function renderEntries(entries,container){
+  if(!entries||!entries.length){container.innerHTML='<div style="text-align:center;padding:12px;color:var(--tx2)">无明细</div>';return}
+  var h='<table><tr><th>日期</th><th>凭证</th><th>类型</th><th>借方</th><th>贷方</th><th>余额</th><th>摘要</th></tr>';
+  var clsMap={accrual:'acc',payment:'pay',offset_credit:'off',offset_debit:'off',other:''};var tlMap={accrual:'计提',payment:L('支付',' paid'),offset_credit:L(L('冲销','Offset'),' offset'),offset_debit:L(L('冲销','Offset'),' offset'),other:'其他'};
+  entries.forEach(function(e){var cls=clsMap[e.entryType]||'';var tl=tlMap[e.entryType]||'';h+='<tr><td>'+e.date+'</td><td>'+e.voucher+'</td><td class="'+cls+'">'+tl+'</td><td class="num">'+fmt(e.debit)+'</td><td class="num">'+fmt(e.credit)+'</td><td class="num">'+fmt(e.balance)+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(e.summary||'').substring(0,50)+'</td></tr>'});
+  h+='</table>';container.innerHTML=h;
+}
+function exportCSV(){
+  var NL=String.fromCharCode(10);
+  var csv='';
+  // Part 1: Tax Rules (if entity selected)
+  if(ENTITY_FILTER){
+    var ent=DATA.find(function(e){return e.entity===ENTITY_FILTER});
+    if(ent){
+      var rules=TAX_RULES[ENTITY_FILTER]||{};
+      var taxTypes=[];
+      ent.accounts.filter(function(a){return a.isParent}).forEach(function(acc){
+        var _t=nameTax(acc);if(taxTypes.indexOf(_t)<0)taxTypes.push(_t);
+      });
+      csv+='主体薪酬项目说明'+NL;
+      csv+='主体,薪酬项目,说明'+NL;
+      taxTypes.forEach(function(t){
+        csv+=ENTITY_FILTER+','+t+','+(rules[t]||'')+NL;
+      });
+      csv+=NL;
+    }
+  }else{
+    // All entities with rules
+    var hasRules=Object.keys(TAX_RULES).length>0;
+    if(hasRules){
+      csv+='主体薪酬项目说明'+NL;
+      csv+='主体,薪酬项目,说明'+NL;
+      Object.keys(TAX_RULES).forEach(function(eid){
+        Object.keys(TAX_RULES[eid]).forEach(function(tax){
+          csv+=eid+','+tax+','+TAX_RULES[eid][tax]+NL;
+        });
+      });
+      csv+=NL;
+    }
+  }
+  // Part 2: Risk Summary
+  var risks=allRisks();
+  if(ENTITY_FILTER)risks=risks.filter(function(r){return r.entity===ENTITY_FILTER});
+  if(RISK_FILTER&&RISK_FILTER!=='done')risks=risks.filter(function(r){return r.level===RISK_FILTER});
+  if(RISK_FILTER==='done')risks=risks.filter(function(r){return(RISK_STATUS[r.id]||'open')!=='open'});
+  risks.sort(function(a,b){var ord={high:0,medium:1,low:2};return(ord[a.level]-ord[b.level])||(a.entity.localeCompare(b.entity))});
+  csv+='风险事项汇总（'+risks.length+'项）'+NL;
+  csv+='主体,公司,风险等级,薪酬项目,科目编码,科目名称,复核结论,当年计提,当年支付,期末余额,状态,处理方式,备注'+NL;
+  risks.forEach(function(r){
+    var st=RISK_STATUS[r.id]||'open';
+    var stLabel={open:L('待处理','Open'),resolved:L('已处理','Done'),ignored:L('忽略','Ignored')}[st]||st;
+    var desc=(r.description||'').replace(/[,\"\n]/g,' ');
+    var sug=(r.suggestion||'').replace(/[,\"\n]/g,' ');
+    if(sug)desc+=' 💡'+sug;
+    var _ac=acctOf(r.entity,r.accountCode);var _c=_ac?calcAcc(DATA.find(function(x){return x.entity===r.entity}),_ac,curYear(),PERIOD.win):null;
+    var _rk=NOTES['RK|'+r.id]||'';
+    csv+=r.entity+','+(r.company||'')+','+({high:'高',medium:'中',low:'低'}[r.level]||r.level)+','+(r._tax||r.taxType)+','+(r.accountCode||'')+','+(_ac?(_ac.shortName||_ac.fullName||'').replace(/^\u3000+/,''):'')+','+(_c?_c.label:'')+','+(_c?_c.A:'')+','+(_c?_c.P:'')+','+(_c?_c.endBal:(r.lastBalance!=null?r.lastBalance:''))+','+stLabel+','+rcCsv(r.id).replace(/[,"\n]/g,' ')+','+_rk.replace(/[,"\n]/g,' ')+NL;
+  });
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='薪酬项目及风险汇总_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
+}
+if(!_pwBlocked)init();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
