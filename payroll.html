@@ -175,16 +175,16 @@ body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;backgroun
 var __DATA__ = [];
 
 // ===== i18n 层: 中英双语 =====
-var LANG = (function(){try{return localStorage.getItem('payrollLang')||'zh'}catch(e){return 'zh'}})();
-function setLang(v){LANG=v;try{localStorage.setItem('payrollLang',v)}catch(e){};render()}
-function L(zh,en){return LANG==='en'?(en||zh):zh}
+var LANG = 'zh';  /* 2026-12-02 用户取消中英切换, 恒中文 */
+function setLang(v){/* 已停用 */}
+function L(zh,en){return zh}
 // 薪酬项目名中英映射 (数据侧中文, 前端按语言显示)
 var ITEM_EN={'工资':'Salary','奖金':'Bonus','津贴':'Allowance','福利费':'Welfare',
  '养老保险':'Pension','医疗保险':'Medical Ins.','失业保险':'Unemployment Ins.','工伤保险':'Work Injury Ins.',
  '生育保险':'Maternity Ins.','住房公积金':'Housing Fund','商业保险':'Commercial Ins.',
  '工会经费':'Union Fee','职工教育经费':'Staff Education','辞退福利':'Severance','劳务费':'Labor Service',
  '其他':'Other','应付职工薪酬':'Payroll & Benefits'};
-function itemName(zh){return LANG==='en'?(ITEM_EN[zh]||zh):zh}
+function itemName(zh){return zh}  /* 恒中文 */
 
 var DATA,RISK_STATUS={},ENTITY_FILTER=null,RISK_FILTER=null;
 var ENTRIES_DATA,NOTES={};
@@ -513,7 +513,7 @@ function render(){
   var app=document.getElementById('app');
   var h='';
   h+='<div class="hdr"><h1>'+L('💰 工资社保看板 · 应付职工薪酬','💰 Payroll & Benefits Dashboard')+'</h1><p class="sub">'+L('数据期间：','Data period: ')+ALL_YEARS[0]+' ~ '+ALL_YEARS[ALL_YEARS.length-1]+L('· 复核年度：',' · Review year: ')+curYear()+L('· 主体数：',' · Entities: ')+DATA.length+L('· 待处理风险：',' · Open risks: ')+cntOpen()+'</p></div>';
-  h+='<div style="text-align:center;margin:4px 0"><button class="fbtn" onclick="setLang(LANG===\'zh\'?\'en\':\'zh\')" title="Switch language">🌐 '+(LANG==='zh'?'English':'中文')+'</button></div>';
+
   h+='<div class="summary-grid">';
   [['high','hi',L('高风险','High')],['medium','md',L('中风险','Medium')],['low','lo',L('低风险','Low')]].forEach(function(x){
     var act=RISK_FILTER===x[0]?' act':'';
