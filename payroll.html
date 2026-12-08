@@ -322,7 +322,7 @@ function showPwGate(){
   document.getElementById('pwInput').focus();
   document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('pwBtn').click()});
   document.getElementById('pwBtn').addEventListener('click',function(){
-    var v=document.getElementById('pwInput').value;
+    var v=document.getElementById('pwInput').value.replace(/^\s+|\s+$/g,'');  /* trim: 粘贴带空格/换行不再静默失败 */
     if(v===_pw){sessionStorage.setItem('pw_ok','1');sessionStorage.setItem('pw',v);document.body.innerHTML='<div style="padding:40px;color:#0f0;font-size:24px">密码正确，正在加载...</div>';setTimeout(function(){location.reload()},500)}
     else{document.getElementById('pwErr').style.display='block';document.getElementById('pwInput').value='';document.getElementById('pwInput').focus()}
   });
